@@ -1,0 +1,43 @@
+{
+  "name": "order",
+  "version": 1,
+  "description": "Reserve stock, charge the card, pack, ship, tell the customer.",
+  "activities": "../examples/order_activities.py",
+  "steps": [
+    {
+      "id": "reserve",
+      "activity": "inventory.reserve",
+      "args": { "sku": "$input.sku", "qty": "$input.qty" },
+      "retry": { "max": 2, "backoff": 0.05 },
+      "compensate": "inventory.release"
+    },
+    {
+      "id": "charge",
+      "activity": "payments.charge",
+      "needs": ["reserve"],
+      "args": { "order": "$input.order", "amount": "$input.amount" },
+      "retry": { "max": 3, "backoff": 0.5, "jitter": 0.2 },
+      "compensate": "payments.refund"
+    },
+    {
+      "id": "pack",
+      "activity": "warehouse.pack",
+      "needs": ["reserve"],
+      "args": { "sku": "$input.sku" }
+    },
+    {
+      "id": "ship",
+      "activity": "shipping.dispatch",
+      "needs": ["pack", "charge"],
+      "args": { "order": "$input.order", "address": "$input.address" },
+      "compensate": "shipping.cancel"
+    },
+    {
+      "id": "notify",
+      "activity": "mail.send",
+      "needs": ["ship"],
+      "args": { "to": "$input.email" },
+      "optional": true
+    }
+  ]
+}

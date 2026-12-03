@@ -1,0 +1,59 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} · py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Unit tests
+        run: python run_tests.py
+
+      - name: The demo behaves as advertised
+        run: python run_demos.py
+
+      - name: The installed command works
+        shell: bash
+        run: |
+          ballast version
+          ballast --store "$RUNNER_TEMP/store" --color never run specs/order.json \
+            --input order=A-1 --input sku=SKU-1 --input qty=1 --input amount=10 \
+            --input address=Hangzhou --input email=a@b
+          ballast --store "$RUNNER_TEMP/store" --color never runs
+
+      - name: A run that is killed at write 12 finishes anyway
+        shell: bash
+        run: |
+          set +e
+          ballast --store "$RUNNER_TEMP/killed" --color never run specs/order.json --run-id r-ci \
+            --input order=A-1 --input sku=SKU-1 --input qty=1 --input amount=10 \
+            --input address=Hangzhou --input email=a@b --crash-at 12
+          code=$?
+          set -e
+          test "$code" = "70"
+          ballast --store "$RUNNER_TEMP/killed" --color never resume r-ci
+          ballast --store "$RUNNER_TEMP/killed" --color never verify r-ci --spec specs/order.json

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-label="ballast architecture: a spec and an activity registry feed an engine, which appends to a journal; the journal folds into state; verify and sweep read the journal.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8578"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#be123c"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="500" fill="#fcfbf9"/>
+
+  <text x="48" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" fill="#1f2328">ballast</text>
+  <text x="48" y="76" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#6b7280">one loop, one journal — and no second recovery path to rot.</text>
+
+  <!-- spec -->
+  <rect x="48" y="128" width="168" height="62" rx="8" fill="#ffffff" stroke="#d8d3ca"/>
+  <text x="64" y="152" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">spec.json</text>
+  <text x="64" y="171" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280">steps · retry · compensate</text>
+
+  <!-- activities -->
+  <rect x="48" y="214" width="168" height="62" rx="8" fill="#ffffff" stroke="#d8d3ca"/>
+  <text x="64" y="238" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">activities.py</text>
+  <text x="64" y="257" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280">register(registry)</text>
+
+  <!-- engine -->
+  <rect x="272" y="136" width="176" height="132" rx="10" fill="#eef4ff" stroke="#b9cdf7"/>
+  <text x="290" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#1d4ed8">Engine</text>
+  <text x="290" y="184" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3b4a63">decide · attempt · unwind</text>
+  <text x="290" y="203" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3b4a63">emit, then fold</text>
+  <text x="290" y="230" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#64748b">never mutates state</text>
+  <text x="290" y="248" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#64748b">directly</text>
+
+  <!-- journal -->
+  <rect x="520" y="108" width="204" height="204" rx="10" fill="#fff8ec" stroke="#f0d9b5"/>
+  <text x="536" y="132" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#b45309">journal.jsonl</text>
+  <text x="536" y="149" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#8a6a3f">append-only · fsync per line</text>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#5b4a33">
+    <text x="536" y="174">1  run_started</text>
+    <text x="536" y="192">2  attempt_started</text>
+    <text x="536" y="210">3  effect_committed</text>
+  </g>
+  <line x1="536" y1="222" x2="708" y2="222" stroke="#be123c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="536" y="238" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#be123c">✕ crash here</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#5b4a33">
+    <text x="536" y="258">4  step_succeeded</text>
+    <text x="536" y="276">5  run_finished</text>
+  </g>
+
+  <!-- state -->
+  <rect x="800" y="136" width="132" height="132" rx="10" fill="#eefaf1" stroke="#bfe3c9"/>
+  <text x="816" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#15803d">RunState</text>
+  <text x="816" y="184" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3f5b47">steps, effects,</text>
+  <text x="816" y="201" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#3f5b47">order, status</text>
+  <text x="816" y="228" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-style="italic" fill="#5b7a63">rebuilt from</text>
+  <text x="816" y="242" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-style="italic" fill="#5b7a63">records alone</text>
+
+  <!-- arrows: inputs -->
+  <path d="M 216 159 C 244 159, 244 180, 268 180" fill="none" stroke="#8a8578" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 216 245 C 244 245, 244 224, 268 224" fill="none" stroke="#8a8578" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- arrow: append -->
+  <path d="M 448 190 L 512 190" fill="none" stroke="#8a8578" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="452" y="181" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280">append</text>
+
+  <!-- arrow: fold -->
+  <path d="M 724 190 L 792 190" fill="none" stroke="#8a8578" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="734" y="181" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280">fold</text>
+
+  <!-- arrow: resume -->
+  <path d="M 520 282 C 486 282, 480 244, 452 244" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <text x="470" y="236" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#b45309">resume</text>
+
+  <!-- sweep -->
+  <rect x="520" y="372" width="204" height="84" rx="10" fill="#fff1f2" stroke="#f7cdd2"/>
+  <text x="536" y="396" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#be123c">sweep</text>
+  <text x="536" y="416" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#7a3540">Fault(at=1 … N): N runs,</text>
+  <text x="536" y="432" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#7a3540">N resumptions, one comparison</text>
+  <path d="M 622 372 L 622 318" fill="none" stroke="#be123c" stroke-width="1.5" marker-end="url(#arrow-rose)"/>
+
+  <!-- verify -->
+  <rect x="780" y="372" width="152" height="84" rx="10" fill="#f5f0ff" stroke="#ddd0f7"/>
+  <text x="796" y="396" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#6d28d9">verify</text>
+  <text x="796" y="416" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4c3b6b">reads the journal,</text>
+  <text x="796" y="432" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4c3b6b">never re-runs it</text>
+  <path d="M 796 372 C 772 342, 762 322, 728 304" fill="none" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow-violet)"/>
+
+  <text x="48" y="462" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280">A torn tail is dropped; a hole in the numbering is refused. The engine is the only writer —</text>
+  <text x="48" y="480" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="11" fill="#6b7280"><tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5">status</tspan>, <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5">log</tspan>, <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10.5">verify</tspan> and a resumed process all read the same lines.</text>
+</svg>

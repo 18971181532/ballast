@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ballast"
+version = "1.0.0"
+description = "A durable execution engine that can be killed at any line of its own journal: a replayed attempt keeps its number, its seed and its keys, so a crash costs an attempt and never a duplicate effect."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "遥か" }]
+keywords = [
+    "durable-execution",
+    "workflow-engine",
+    "saga",
+    "idempotency",
+    "exactly-once",
+    "event-sourcing",
+    "crash-recovery",
+    "write-ahead-log",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: System :: Distributed Computing",
+    "Topic :: System :: Logging",
+]
+
+[project.scripts]
+ballast = "ballast.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/18971181532/ballast"
+
+[tool.setuptools]
+packages = ["ballast"]

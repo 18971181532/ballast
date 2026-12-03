@@ -49,6 +49,8 @@ Forty-two crash points across two workflows. Every one ends in the same state, e
 journal passes `ballast verify`, and the eight runs that had to knock twice left exactly one entry
 each.
 
+![ballast's shape: a spec and an activity registry feed the engine, the engine appends to a journal, the journal folds into state, and verify and sweep read the same lines](docs/architecture.svg)
+
 ---
 
 ## Contents
